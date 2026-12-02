@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "author": "FlipTap Team",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 150,
+      "left": -100,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "txt_title",
+      "top": -340,
+      "left": -220,
+      "attrs": {
+        "text": "FlipTap (Hatch Box v3) | Keys: 1-6 = Hatches, Space = START (Tap=Go, Hold=Mode/Abort)"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -280,
+      "left": -340,
+      "attrs": {
+        "color": "blue",
+        "label": "H1 [1]",
+        "key": "1"
+      }
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "led1",
+      "top": -268,
+      "left": -245,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "srv1",
+      "top": -295,
+      "left": -175,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "srv2",
+      "top": -295,
+      "left": 80,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "led2",
+      "top": -268,
+      "left": 275,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": -280,
+      "left": 340,
+      "attrs": {
+        "color": "blue",
+        "label": "H2 [2]",
+        "key": "2"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": -140,
+      "left": -340,
+      "attrs": {
+        "color": "blue",
+        "label": "H3 [3]",
+        "key": "3"
+      }
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "led3",
+      "top": -128,
+      "left": -245,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "srv3",
+      "top": -155,
+      "left": -175,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "srv4",
+      "top": -155,
+      "left": 80,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "led4",
+      "top": -128,
+      "left": 275,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn4",
+      "top": -140,
+      "left": 340,
+      "attrs": {
+        "color": "blue",
+        "label": "H4 [4]",
+        "key": "4"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn5",
+      "top": 0,
+      "left": -340,
+      "attrs": {
+        "color": "blue",
+        "label": "H5 [5]",
+        "key": "5"
+      }
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "led5",
+      "top": 12,
+      "left": -245,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "srv5",
+      "top": -15,
+      "left": -175,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "srv6",
+      "top": -15,
+      "left": 80,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "led6",
+      "top": 12,
+      "left": 275,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn6",
+      "top": 0,
+      "left": 340,
+      "attrs": {
+        "color": "blue",
+        "label": "H6 [6]",
+        "key": "6"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 170,
+      "left": -450,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_start",
+      "top": 195,
+      "left": 230,
+      "attrs": {
+        "color": "green",
+        "label": "START [Space]",
+        "key": " "
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 185,
+      "left": 350,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "srv1:PWM", "uno:7", "orange", [ "h15", "v220" ] ],
+    [ "srv2:PWM", "uno:8", "orange", [ "h-15", "v210" ] ],
+    [ "srv3:PWM", "uno:9", "orange", [ "h20", "v130" ] ],
+    [ "srv4:PWM", "uno:10", "orange", [ "h-20", "v120" ] ],
+    [ "srv5:PWM", "uno:12", "orange", [ "h25", "v50" ] ],
+    [ "srv6:PWM", "uno:13", "orange", [ "h-25", "v40" ] ],
+
+    [ "uno:5V", "srv5:V+", "red", [ "v15", "h-180" ] ],
+    [ "srv5:V+", "srv3:V+", "red", [ "h-10", "v-140" ] ],
+    [ "srv3:V+", "srv1:V+", "red", [ "h-10", "v-140" ] ],
+    [ "srv1:V+", "srv2:V+", "red", [ "h0" ] ],
+    [ "srv2:V+", "srv4:V+", "red", [ "h10", "v140" ] ],
+    [ "srv4:V+", "srv6:V+", "red", [ "h10", "v140" ] ],
+
+    [ "uno:GND.1", "srv5:GND", "black", [ "v-20", "h-160" ] ],
+    [ "srv5:GND", "srv3:GND", "black", [ "h-5", "v-140" ] ],
+    [ "srv3:GND", "srv1:GND", "black", [ "h-5", "v-140" ] ],
+    [ "srv1:GND", "srv2:GND", "black", [ "h0" ] ],
+    [ "srv2:GND", "srv4:GND", "black", [ "h5", "v140" ] ],
+    [ "srv4:GND", "srv6:GND", "black", [ "h5", "v140" ] ],
+
+    [ "btn1:1.r", "uno:2", "blue", [ "h20", "v280" ] ],
+    [ "btn2:1.l", "uno:3", "blue", [ "h-20", "v280" ] ],
+    [ "btn3:1.r", "uno:4", "blue", [ "h25", "v160" ] ],
+    [ "btn4:1.l", "uno:5", "blue", [ "h-25", "v160" ] ],
+    [ "btn5:1.r", "uno:A0", "blue", [ "h20", "v290" ] ],
+    [ "btn6:1.l", "uno:A1", "blue", [ "h-20", "v290" ] ],
+    [ "btn_start:1.l", "uno:6", "green", [ "h-30", "v-110" ] ],
+
+    [ "uno:GND.2", "btn5:2.r", "black", [ "v20", "h-220" ] ],
+    [ "btn5:2.r", "btn3:2.r", "black", [ "h10", "v-140" ] ],
+    [ "btn3:2.r", "btn1:2.r", "black", [ "h10", "v-140" ] ],
+    [ "uno:GND.2", "btn_start:2.l", "black", [ "v25", "h170" ] ],
+    [ "btn_start:2.l", "btn6:2.l", "black", [ "h-10", "v-195" ] ],
+    [ "btn6:2.l", "btn4:2.l", "black", [ "h-10", "v-140" ] ],
+    [ "btn4:2.l", "btn2:2.l", "black", [ "h-10", "v-140" ] ],
+
+    [ "uno:11", "led1:DIN", "magenta", [ "v-40", "h-190" ] ],
+    [ "led1:DOUT", "led2:DIN", "magenta", [ "h0" ] ],
+    [ "led2:DOUT", "led3:DIN", "magenta", [ "v50", "h-520" ] ],
+    [ "led3:DOUT", "led4:DIN", "magenta", [ "h0" ] ],
+    [ "led4:DOUT", "led5:DIN", "magenta", [ "v50", "h-520" ] ],
+    [ "led5:DOUT", "led6:DIN", "magenta", [ "h0" ] ],
+
+    [ "uno:5V", "led5:VDD", "red", [ "v25", "h-200" ] ],
+    [ "led5:VDD", "led3:VDD", "red", [ "h-10", "v-140" ] ],
+    [ "led3:VDD", "led1:VDD", "red", [ "h-10", "v-140" ] ],
+    [ "led1:VDD", "led2:VDD", "red", [ "h0" ] ],
+    [ "led2:VDD", "led4:VDD", "red", [ "h10", "v140" ] ],
+    [ "led4:VDD", "led6:VDD", "red", [ "h10", "v140" ] ],
+
+    [ "uno:GND.3", "led5:VSS", "black", [ "v30", "h-210" ] ],
+    [ "led5:VSS", "led3:VSS", "black", [ "h-15", "v-140" ] ],
+    [ "led3:VSS", "led1:VSS", "black", [ "h-15", "v-140" ] ],
+    [ "led1:VSS", "led2:VSS", "black", [ "h0" ] ],
+    [ "led2:VSS", "led4:VSS", "black", [ "h15", "v140" ] ],
+    [ "led4:VSS", "led6:VSS", "black", [ "h15", "v140" ] ],
+
+    [ "lcd1:GND", "uno:GND.2", "black", [ "h-10", "v110" ] ],
+    [ "lcd1:VCC", "uno:5V", "red", [ "h-20", "v120" ] ],
+    [ "lcd1:SDA", "uno:A4", "cyan", [ "h-30", "v130" ] ],
+    [ "lcd1:SCL", "uno:A5", "yellow", [ "h-40", "v140" ] ],
+
+    [ "bz1:1", "uno:GND.3", "black", [ "v90", "h-310" ] ],
+    [ "bz1:2", "uno:A2", "purple", [ "v80", "h-290" ] ]
+  ],
+  "dependencies": {}
+}
